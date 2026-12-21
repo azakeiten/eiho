@@ -11173,7 +11173,7 @@ function onbRender(){
   const O=UI.onb; if(!O) return; const N=4;
   const dots=`<div class="onb-dots">${Array.from({length:N},(_,i)=>`<i class="${i===O.step?'on':i<O.step?'done':''}"></i>`).join('')}</div>`;
   let body='';
-  if(O.step===0){const c=contentCounts(); body=`<div class="onb-hero"><div class="onb-logo" aria-hidden="true">${BRAND_LOGO}</div><div class="eyebrow">WELCOME</div><h2>毎日の英語を、合格までの冒険に。</h2><p class="muted">単語・文法・長文・リスニング・英作文・会話を、1日のクエストとしてゲーム感覚で続けられる学習アプリです。AIが英作文を添削し、会話の相手になります。</p></div>
+  if(O.step===0){const c=contentCounts(); body=`<div class="onb-hero"><div class="onb-logo" aria-hidden="true">${BRAND_LOGO}</div><div class="eyebrow">WELCOME</div><h2>毎日の英語を、合格までの冒険に。</h2><p class="muted">単語・文法・長文・リスニング・英作文・会話を、1日のクエストとしてゲーム感覚で続けられる学習アプリです。${window.EIHO_WEB?'中学英語から始めて、昇級テストで一段ずつ東大レベルまで登ります。':'AIが英作文を添削し、会話の相手になります。'}</p></div>
     <div class="onb-counts">${c.slice(0,8).map(([n,v,u])=>`<div><b class="mono">${v.toLocaleString()}</b><span>${n}（${u}）</span></div>`).join('')}</div>
     <p class="muted small" style="margin:0;text-align:center">はじめに、3つだけ質問させてください（30秒）。</p>`;}
   if(O.step===1) body=`<div class="eyebrow">STEP 1 / 3</div><h2>目標の試験日はいつですか？</h2><p class="muted small">ホームにカウントダウンが出て、残り日数に合わせて計画を立てやすくなります。あとから設定で変えられます。</p><div class="onb-presets">${examPresetDates().map((p,i)=>`<button class="onb-opt ${O.exam===p?'on':''}" data-act="onbexam" data-v="${p}"><b>${p.slice(0,4)}年2月</b><span>${['次の入試','約1年後','約2年後'][i]}</span></button>`).join('')}</div><input type="date" id="onbExam" value="${esc(O.exam)}" class="onb-date">`;
